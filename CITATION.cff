@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this protocol or code, please cite this repository."
+title: "delegate-oversight-mimic: protocol and code for 'Detecting the errors of a clinical language model: physician, untrained and fine-tuned language-model reviewers'"
+type: software
+authors:
+  - family-names: Mikkelsen
+    given-names: Yngve
+    orcid: "https://orcid.org/0000-0003-1543-3805"
+    affiliation: "Independent Researcher, Jar, Norway"
+repository-code: "https://github.com/yngvemikkelsen/delegate-oversight-mimic"
+version: "0.1.0"
+license: MIT
+keywords:
+  - clinical artificial intelligence
+  - delegation
+  - human oversight
+  - MIMIC-IV
+  - large language models
+  - preregistration
