@@ -1,0 +1,31 @@
+{
+  "release": "0.2.0",
+  "checker_core_sha256": "082ed92a5982f637f09634e588c13562868acf1eb47aa8764c6e137841026138",
+  "models": {
+    "qwen3": {
+      "repo": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+      "commit": "144afc2f379b"
+    },
+    "gemma4": {
+      "repo": "google/gemma-4-26B-A4B-it",
+      "commit": "4d7ae4984b7d"
+    },
+    "gptoss": {
+      "repo": "openai/gpt-oss-20b",
+      "commit": "6cee5e81ee83"
+    }
+  },
+  "training": {
+    "passes": 2,
+    "notes_per_update": 8,
+    "learning_rate": 0.0001,
+    "warmup_updates": 20,
+    "clip": 1.0,
+    "lora_r": 16,
+    "lora_alpha": 32
+  },
+  "rule": {
+    "min_catch": 0.5,
+    "max_false_flag": 0.1
+  }
+}

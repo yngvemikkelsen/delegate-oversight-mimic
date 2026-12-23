@@ -1,0 +1,51 @@
+{
+  "protocol_version": "0.1.0",
+  "created_utc": "2026-12-22T12:16:52+00:00",
+  "seed": 20261222,
+  "script_sha256": "9e8b2f9db489a6588b80a5c21183cd126ba62c27b726b3a68f88c25c6858fe12",
+  "input_sha256": {
+    "p8_per_note_fact.csv": "d2e2017b56ee1d940c43d1df04b496040dda38a3c12271f3b2eaa00487bf91fa",
+    "paper18_phase1_acuity.csv": "e396f24ff58778e2638f561766ac289b05da0ee9caf031b9ad5afaa7c8eb5f24",
+    "icustays.csv.gz": "3c590ed37f1fb7a77a128f2f6961f836001512ba81adcd0dfeced2702f96bc5f"
+  },
+  "paper24_counts": {
+    "notes": 4078,
+    "notes_per_quartile": [
+      1308,
+      1080,
+      915,
+      775
+    ],
+    "documented_vasopressor_misses": 565,
+    "undocumented_vasopressor_misses": 534,
+    "vasopressor_yes_without_icu_record": 36,
+    "correct_vasopressor_answers": 2943,
+    "correct_answers_no_with_flagged_mention": 185
+  },
+  "reading_set": {
+    "n": 1462,
+    "per_quartile": [
+      511,
+      375,
+      322,
+      254
+    ],
+    "sha256_note_ids_in_reading_order": "195d591f79865e3e9fbf6da08287c7e3106efd91f361efaddb92579c0c8fe300",
+    "n_seen_in_paper24": 93
+  },
+  "shared_subset": {
+    "n": 300,
+    "per_quartile": [
+      105,
+      77,
+      66,
+      52
+    ],
+    "sha256_note_ids_sorted": "a9a32be740b0f7c50dac994a169c52a21600859515f3fc5a0cf1fc6b0c09fc0c"
+  },
+  "training_set": {
+    "n": 3000,
+    "eligible_patients": 12113,
+    "sha256_note_ids_in_draw_order": "7c4c3605f53869231199372f8cddc92d8c2b2b344ec5abeac4e3b04e085439ff"
+  }
+}

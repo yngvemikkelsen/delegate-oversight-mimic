@@ -1,0 +1,11 @@
+Delegate answers on the 3,000 training summaries (22-23 December 2026), by label.
+wrong = documented miss; right = matches the ICU record; excluded = the summary cannot settle it.
+
+label              wrong  right  excluded
+vasopressor          493   2043       464
+renal_replacement      2   2949        49
+rbc_transfusion       23   2410       567
+
+vasopressor documented positives 1080, missed 493 (45.6%; Paper 24 cohort 33.3%)
+answers that did not parse 0
+notes possibly truncated 0

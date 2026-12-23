@@ -2,7 +2,9 @@
 
 Preregistered protocol and code for a study of how well a physician, untrained language models and fine-tuned language models detect the errors of a language-model delegate that abstracts treatments from discharge summaries.
 
-**Release 0.1.0 is the preregistration.** The protocol is `protocol/Paper30_protocol_v0.1.0.docx`. It was released before any checker was trained or run on the test cohort. Cite the Zenodo DOI of version 0.1.0 as the registration.
+**Release 0.1.0 is the preregistration.** The protocol is `protocol/Paper30_protocol_v0.1.0.docx`. It was released before any checker was trained or run on the test cohort. Cite the Zenodo DOI of version 0.1.0 (doi:10.5281/zenodo.25526663) as the registration.
+
+**Release 0.2.0** fixes the checker prompt, models, software and training settings (`protocol/Paper30_amendment_v0.2.0.docx`). It was released before any checker was run on a test-cohort summary.
 
 **This repository contains no MIMIC data**: no note text, no patient, admission or note identifiers.
 
@@ -10,9 +12,12 @@ Preregistered protocol and code for a study of how well a physician, untrained l
 
 | Path | Content |
 |---|---|
-| `protocol/` | The protocol, with the pilot's go/no-go rule |
+| `protocol/` | The protocol, with the pilot's go/no-go rule, and the 0.2.0 amendment |
 | `scripts/00_lock/lock_note_lists_v2.py` | Draws the reading set, the shared subset and the training set once |
 | `locks/locked_lists.json` | Counts and SHA-256 hashes of the drawn lists |
+| `scripts/01_delegate/` | The delegate's run on the training set; `extension_p8_error_demand_v2.py` is the unchanged script of the earlier paper |
+| `scripts/02_checkers/` | Checker prompt and scoring (`checker_core.py`), pilot (`run_pilot.py`), settings, and the scripts that prepare the data files |
+| `results/` | Totals from the delegate run and the technical test, training set only |
 | `CHANGELOG.md` | Every release and every change to the protocol |
 
 ## Planned releases
@@ -32,9 +37,20 @@ MIMIC-IV 3.1 and MIMIC-IV-Note 2.2 are available to credentialed users through P
 
 ## Requirements
 
-Python 3.11 or later and [uv](https://docs.astral.sh/uv/). Scripts declare their dependencies inline (PEP 723).
+Python 3.11 or later (3.12 for the checkers) and [uv](https://docs.astral.sh/uv/). Scripts declare their dependencies inline (PEP 723).
 
     uv run --python 3.12 scripts/00_lock/lock_note_lists_v2.py
+
+## Run order
+
+| Step | Script | Machine |
+|---|---|---|
+| 1 | `00_lock/lock_note_lists_v2.py` | Mac |
+| 2 | `01_delegate/run_delegate_training.py` | Mac (Ollama, `qwen3:30b`) |
+| 3 | `02_checkers/make_training_data.py` | Mac |
+| 4 | `02_checkers/checker_core.py`: technical test, training summaries only | DGX Spark |
+| 5 | `02_checkers/make_cohort_data.py --doi <DOI of 0.2.0>` | Mac |
+| 6 | `02_checkers/run_pilot.py --doi <DOI of 0.2.0>` | DGX Spark |
 
 ## Licence
 

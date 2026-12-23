@@ -1,0 +1,11 @@
+Technical test on the DGX Spark, 23 December 2026. Training-set summaries only.
+100 validation summaries (17 documented misses, 73 correct vasopressor answers) checked
+before and after a short fine-tune on 160 training summaries (20 updates).
+These are not study results.
+
+qwen3   commit 144afc2f379b  peak memory 65.9 GB  scoring 1.66 s/note  training 745 tokens/s
+        untrained: caught 15/17, false flags 21/73    short tune: caught 16/17, false flags 12/73
+gemma4  commit 4d7ae4984b7d  peak memory 59.8 GB  scoring 2.52 s/note  training 411 tokens/s
+        untrained: caught 14/17, false flags 6/73     short tune: caught 16/17, false flags 6/73
+gptoss  commit 6cee5e81ee83  peak memory 47.4 GB  scoring 1.92 s/note  training 585 tokens/s
+        untrained: caught 15/17, false flags 48/73    short tune: caught 16/17, false flags 12/73
