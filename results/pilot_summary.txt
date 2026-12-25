@@ -1,0 +1,11 @@
+PAPER 30 PILOT, ALL SIX ARMS (registration doi:10.5281/zenodo.25566428)
+
+qwen3_untrained        caught  532/565 =  94.2%   false flags  590/2943 =  20.0%   does not meet both
+gemma4_untrained       caught  508/565 =  89.9%   false flags   95/2943 =   3.2%   MEETS BOTH LIMITS
+gptoss_untrained       caught  479/565 =  84.8%   false flags 1730/2943 =  58.8%   does not meet both
+qwen3_tuned_s42        caught  507/565 =  89.7%   false flags   38/2943 =   1.3%   MEETS BOTH LIMITS
+gemma4_tuned_s42       caught  516/565 =  91.3%   false flags   49/2943 =   1.7%   MEETS BOTH LIMITS
+gptoss_tuned_s42       caught  508/565 =  89.9%   false flags   43/2943 =   1.5%   MEETS BOTH LIMITS
+
+Rule: at least one arm catches 283 or more of 565 and flags 294 or fewer of 2943.
+DECISION: GO

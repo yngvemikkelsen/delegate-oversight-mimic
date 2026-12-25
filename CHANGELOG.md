@@ -2,6 +2,13 @@
 
 Protocol versions are never edited after release. Each change is a new release with a dated entry here. The Zenodo record holds the release date.
 
+## 0.3.0
+
+- Pilot result: go. Four of six arms met both limits (`results/pilot_summary.txt`, `protocol/Paper30_pilot_and_reading_v0.3.0.docx`).
+- Details of the physician reading fixed before it starts: what is shown, changed decisions, text search, how time is counted.
+- Reading tool and script for seeds 43 to 47 added. Checker code and settings are unchanged.
+- Outcomes, reading set and analyses are unchanged.
+
 ## 0.2.0
 
 - Checker prompt, answer format, model revisions, software versions and training settings fixed, before any checker is run on a test-cohort summary (`protocol/Paper30_amendment_v0.2.0.docx`).
